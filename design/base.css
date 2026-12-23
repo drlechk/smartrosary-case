@@ -1,0 +1,235 @@
+/* Marienlicht. Device screens, chart pigments and severity indicators have
+   independent palettes. Keep them out of surface and typography overrides. */
+@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+html[data-site] {
+  --sr-ink:#112f52; --sr-muted:#485f79; --sr-page:#f5f9fe; --sr-card:#fff;
+  --sr-blue:#0667ba; --sr-on:#fff; --sr-soft:#e6f2ff; --sr-line:#d4e2f0;
+  --sr-gold:#ae812f; --sr-sky:url(sky.svg); --sr-shadow:0 6px 24px #14396109;
+  color-scheme:light; background:var(--sr-page);
+}
+html[data-site][data-sr-theme="dark"] {
+  --sr-ink:#f4f8ff; --sr-muted:#c1d3e9; --sr-page:#07162a; --sr-card:#0e223c;
+  --sr-blue:#90ccff; --sr-on:#061e38; --sr-soft:#16385b; --sr-line:#294462;
+  --sr-gold:#f3d795; --sr-sky:url(night.svg); --sr-shadow:0 6px 24px #020d2017;
+  color-scheme:dark;
+}
+html[data-site] body {
+  --text:var(--sr-ink);--fg:var(--sr-ink);--muted:var(--sr-muted);--bg:var(--sr-page);
+  --card:var(--sr-card);--surface:var(--sr-card);--border:var(--sr-line);--soft:var(--sr-soft);
+  --accent:var(--sr-blue);--accent-contrast:var(--sr-on);--accent-dark:var(--sr-blue);
+  background:var(--sr-page);color:var(--sr-ink);margin:0;min-height:100svh;
+  font-family:Manrope,system-ui,sans-serif;
+}
+html[data-site] :focus-visible{outline:3px solid var(--sr-blue);outline-offset:3px}
+html[data-site] #sr-mode {
+  display:inline-grid;place-items:center;min-width:42px;width:42px;height:42px;padding:0;
+  cursor:pointer;color:var(--sr-ink);background:var(--sr-soft);border-radius:50%;
+  font:24px/1 system-ui,sans-serif;border:0;box-shadow:none;flex:none
+}
+html[data-site] #sr-mode[hidden],html[data-site] #themeToggle[hidden]{display:none}
+html[data-site] body :is(.header-with-lang,.howto-header),html[data-site] body>header{
+  background:var(--sr-card);color:var(--sr-ink);border:0;border-bottom:1px solid var(--sr-line);
+  width:100%;max-width:none;box-sizing:border-box;box-shadow:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px max(4%,calc((100% - 1180px)/2));
+}
+html[data-site] :is(header,.header-controls) :is(.home-link,.howto-home-link,h1,label,span,a){color:var(--sr-ink)}
+html[data-site] :is(.header-controls,.selector-row,header .lang){display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+html[data-site] header h1{font-size:clamp(17px,2vw,22px);font-weight:800;letter-spacing:-.03em;margin:0;text-align:left;overflow-wrap:anywhere}
+html[data-site] body :is(.card,.panel,.uploadBox,.clip,.howto-card){
+  border-radius:18px;border:1px solid var(--sr-line);color:var(--sr-ink);
+  background:var(--sr-card);box-shadow:var(--sr-shadow);min-width:0;
+}
+html[data-site] body :is(.card,.panel,.howto-card) :is(header,h2,h3,label,.value,.label,strong,summary,.hint,.lead,.smallnote,.muted,.pill,.badge,.usage-stats){
+  color:var(--sr-ink);border-color:var(--sr-line);
+}
+html[data-site] body :is(.card header,.kpi,.pill,.badge,.summary,.tools,.field-panel,.usage,.top-shell,.toolbar-wrap,.safe-top-fill){
+  background:var(--sr-soft);color:var(--sr-ink);border-color:var(--sr-line);box-shadow:none
+}
+html[data-site] body :is(.hero h1,.sr-title){font:normal clamp(30px,4vw,48px)/1.08 Baskerville,Georgia,serif;letter-spacing:-.032em;color:var(--sr-ink)}
+html[data-site] body :is(.toolbar,.toolbar-status,.toolbar-device,.toolbar-bottom,.toolbar-top,#statusLine,#status,#globalStatus){background:transparent;color:var(--sr-ink);font-size:14px}
+html[data-site] body :is(.card,.panel,.header-with-lang,.toolbar,.header-controls,header,.rows,.sr-tabs) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color]),button:not(.danger,.uploadBtn,.primary,.nav-button,.nav-center-button,#sr-mode,#connectBtn)){
+  background:var(--sr-card);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:10px;
+  max-width:100%;min-height:40px;box-sizing:border-box;
+}
+html[data-site] body :is(#connectBtn,.uploadBtn,button.primary,.sr-tabs button[aria-pressed=true]){
+  background:var(--sr-blue)!important;color:var(--sr-on)!important;box-shadow:none;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700;
+}
+html[data-site] body :is(.card,.toolbar) button:disabled{opacity:.55;cursor:not-allowed}
+html[data-site] :is(.card,.panel,.howto-card,footer) a:not(.btn){color:var(--sr-blue);text-underline-offset:3px}
+html[data-site] body :is(footer,.page-footer,.footer,.deploy-info){color:var(--sr-muted);background:transparent;border-color:var(--sr-line)}
+html[data-site] .sr-tabs{width:min(1180px,94%);margin:16px auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--sr-line);padding:4px 0}
+html[data-site] .sr-tabs :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0 15px;text-decoration:none;font-size:14px;font-weight:700;color:var(--sr-muted);cursor:pointer}
+html[data-site] .sr-tabs a:is(:hover,[aria-current]){background:var(--sr-soft);color:var(--sr-blue);border-radius:10px}
+/* Crop the 1600 × 520 landscape at the right edge, keeping the church in view. */
+html[data-site] .sr-sky {color:var(--sr-ink); border-radius:16px}
+html[data-site] :is(.sr-sky, main .hero) {
+  position:relative; isolation:isolate; overflow:clip; background:var(--sr-page);
+}
+html[data-site] :is(.sr-sky, main .hero)::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  aspect-ratio:1600 / 520; height:165%; right:0; top:-37%;
+  background:var(--sr-sky) center/cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 43%);
+}
+@media (max-width:900px) {
+  html[data-site] :is(.sr-sky, main .hero)::before {height:130%; top:-19%}
+}
+@media (max-width:540px) {
+  html[data-site] :is(.sr-sky, main .hero)::before {height:100%; top:0}
+}
+html[data-site] :is(button,input,select,textarea){font-family:inherit}
+@media(max-width:760px){
+  html[data-site] .sr-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  html[data-site] .sr-tabs a{white-space:nowrap}
+  html[data-site] body :is(.header-with-lang,.howto-header),html[data-site] body>header{gap:9px;padding:10px 4%;position:relative;inset:auto}
+  html[data-site] body header .header-controls{position:static;transform:none;width:auto;margin:0}
+  html[data-site] body :is(.card,.panel){padding:16px}
+  html[data-site] body :is(.grid,.action-grid){grid-template-columns:minmax(0,1fr)}
+  html[data-site] body .card :is(input,textarea,select){min-width:0;max-width:100%}
+  html[data-site] body .card :is(h1,h2,h3,p,label,.value,small){overflow-wrap:anywhere}
+  html[data-site] body .card :is(button,.btn){white-space:normal;overflow-wrap:anywhere}
+}
+
+html[data-site] main :is(.hero,.card>.hero){text-align:left;justify-content:flex-start;padding:24px;border-radius:14px}
+html[data-site] main .hero-icon{display:none}
+html[data-site] body :is(.clip,.clip-card,.summary,.panel,.tools,.panel-box,.item,.entry,.field,.metadata,.preview-card,.platform,.changelog,.release,.download-box,.app-card,.summary-card){background:var(--sr-card);color:var(--sr-ink);border-color:var(--sr-line)}
+html[data-site] body :is(.muted,.lead,.clip-text,.clip-title,.clip-meta,.clip-code,.clip-details,.pill,.hint,.field label,.summary strong,.summary span,.summary small,.card p,.panel p){color:var(--sr-muted)}
+html[data-site] body .panel .hero .summary{border-radius:12px}
+html[data-site] body .card a.btn.primary{background:var(--sr-blue);color:var(--sr-on)}
+html[data-site] body header label{color:var(--sr-muted)}
+html[data-site] .card h1{color:var(--sr-ink)}
+
+html[data-site] body .deploy-info { opacity:1; color:var(--sr-muted); }
+
+/* Common Smart Rosary masthead. The home link and tools use the same inset. */
+html[data-site] body header.sr-mast {
+  position:sticky; top:0; z-index:1000; box-sizing:border-box;
+  width:100%; min-height:67px; padding:12px max(4%,calc((100% - 1180px)/2));
+  flex-flow:row nowrap; align-items:center; justify-content:space-between; column-gap:12px; row-gap:0;
+  background:var(--sr-card); color:var(--sr-ink); border-bottom:1px solid var(--sr-line);
+}
+html[data-site] body header.sr-mast a.sr-home {
+  position:static; display:inline-flex; flex:none; align-items:center; gap:10px;
+  padding:0; margin:0; width:auto; height:42px; min-height:42px;
+  text-decoration:none; white-space:nowrap; font:800 22px/1.1 Manrope,system-ui,sans-serif;
+  letter-spacing:-.05em; color:var(--sr-ink); border:0; border-radius:8px;
+  box-shadow:none; background:none; transform:none;
+}
+html[data-site] body header.sr-mast a.sr-home img {
+  display:block; width:39px; height:39px; max-width:none; padding:0; margin:0; background:none;
+}
+html[data-site] body header.sr-mast .sr-wordmark {
+  display:flex; flex-direction:column; align-items:flex-start; line-height:1.04;
+}
+html[data-site] body header.sr-mast .sr-wordmark > :is(h1, span) {
+  position:static; transform:none; margin:1px 0 0; padding:0; width:auto;
+  font:650 13px/1.1 Manrope,system-ui,sans-serif; letter-spacing:0; color:var(--sr-muted);
+}
+@media(max-width:740px) {
+  html[data-site] body header.sr-mast .sr-wordmark > :is(h1, span) { font-size:11px; }
+}
+@media(max-width:380px) {
+  html[data-site] body header.sr-mast .sr-wordmark { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+html[data-site] body header.sr-mast a.sr-home:hover { color:var(--sr-blue) }
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) {
+  display:flex; flex:none; flex-wrap:nowrap; align-items:center; justify-content:flex-end;
+  gap:10px; flex-direction:row; padding:0; margin:0; position:static; width:auto; transform:none;
+}
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) > label {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+html[data-site] body header.sr-mast select.sr-language {
+  box-sizing:border-box; width:66px; min-width:0; max-width:none; height:42px;
+  border:1px solid var(--sr-line); border-radius:12px; padding:0 9px;
+  background:var(--sr-card); color:var(--sr-ink); font:700 14px Manrope,system-ui,sans-serif;
+  cursor:pointer; box-shadow:none;
+}
+html[data-site] body header.sr-mast #sr-mode {margin:0; position:static; flex:none}
+@media(max-width:740px) {
+  html[data-site] body header.sr-mast {padding:8px 2%; min-height:59px; column-gap:6px}
+  html[data-site] body header.sr-mast a.sr-home {font-size:18px; gap:7px}
+  html[data-site] body header.sr-mast a.sr-home img {width:32px; height:32px}
+  html[data-site] body header.sr-mast :is(.sr-tools,.selector-row,.lang,.header-controls) {gap:5px}
+  html[data-site] body header.sr-mast select.sr-language {width:56px; padding:0 5px}
+}
+@media(max-width:500px) {
+  html[data-site] body header.sr-mast a.sr-home {font-size:16px; gap:5px}
+  html[data-site] body header.sr-mast .sr-burger {width:36px;min-width:36px}
+  html[data-site] body header.sr-mast select.sr-language {width:49px; padding:0 2px; font-size:13px}
+}
+@media(max-width:380px) {
+  html[data-site] body header.sr-mast a.sr-home {font-size:0; gap:0}
+}
+
+html[data-site] body header.sr-mast .sr-burger { order:-2 }
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) #sr-mode {order:-1}
+html[data-site] body header.sr-mast .toolbar-top button {box-sizing:border-box;height:42px}
+html[data-site] body header.sr-mast a.sr-home {justify-self:start}
+
+html[data-site] main .hero {min-height:114px; box-sizing:border-box}
+html[data-site] main .hero h1 {margin:0; overflow-wrap:anywhere}
+html[data-site] main .sr-intro, html[data-site] main .card > .lead {
+  margin:16px 0; border:1px solid var(--sr-line); padding:16px 20px;
+  border-radius:14px; background:var(--sr-card); line-height:1.6; max-width:none;
+}
+html[data-site] main .sr-intro .lead {max-width:76ch; margin:0}
+html[data-site] main .sr-intro .summary {margin-top:14px; background:none; padding:0}
+
+@media(max-width:930px) {
+  html[data-site] body > main:has(> .card:first-child) {padding-top:24px}
+}
+
+/* Portrait reference measured at the middle of the case, excluding sidewall.
+   Face 990 × 1220, luminous area 768 × 953. The lower chin is wider.
+   Project the same front plane into every scene, including the mirrored grip. */
+.sr-photo,.sr-photo--exam {container-type:inline-size}
+.sr-photo::before,.sr-other-screen,.sr-photo--exam::before {
+  --rim:calc(var(--face-w) * 100cqw / 1536 / 100);
+  left:calc(var(--face-x) * 100% / 1536);
+  top:calc((var(--face-y) - var(--face-h) * .016 * var(--upright,1)) * 100% / 1024);
+  width:calc(var(--face-w) * 100% / 1536 * 768 / 990);
+  height:calc(var(--face-h) * 100% / 1024 * 953 / 1220);
+  translate:-50% -50%;
+  border-radius:14.5% / 11.7%;
+  /* Curved black glass with a narrow polished edge. The active area is inset. */
+  box-shadow:
+    inset 0 0 calc(.86 * var(--rim)) #0007,
+    0 calc(1.7 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(2.4 * var(--rim)) #07080b,
+    0 calc(1.8 * var(--rim) * var(--upright,1)) calc(1.8 * var(--rim)) calc(5.8 * var(--rim)) #141619,
+    calc(-.5 * var(--rim)) calc(1.2 * var(--rim) * var(--upright,1)) calc(.8 * var(--rim)) calc(6.6 * var(--rim)) #ffffff47,
+    0 calc(1.8 * var(--rim) * var(--upright,1)) calc(.5 * var(--rim)) calc(7.7 * var(--rim)) #050607;
+}
+/* Use the measured 990:1220 outline across the front-facing photos. The source
+   bounds include the button sidewall. The luminous face excludes that edge. */
+.sr-photo--hand {--body-w:276; --body-h:313}
+.sr-photo--exam {--body-w:233; --body-h:250}
+.sr-photo--car {--body-w:465; --body-h:663}
+.sr-photo--pair {--body-w:231; --body-h:282}
+.sr-photo--hand > img, .sr-photo--pair > img, .sr-photo--car > img, .sr-photo--exam > img {
+  --scene-h:calc(1024 * var(--body-w) * 1220 / var(--body-h) / 990);
+  display:block; height:auto; aspect-ratio:1536 / var(--scene-h); object-fit:fill;
+}
+.sr-photo--exam::before {--face-x:656; --face-y:620; --upright:-1}
+/* These four photographs already contain the curved cover glass. Keep its
+   own reflection rather than tracing a second perimeter inside the case. */
+.sr-photo--hand::before,.sr-photo--pair::before,.sr-other-screen,
+.sr-photo--exam::before,.sr-photo--car::before {
+  box-shadow:inset 0 0 calc(.86 * var(--rim)) #0006;
+  --face-w:calc(var(--body-w) * .92);
+  --face-h:var(--body-h);
+}
+.sr-photo--car::before {border-radius:15% / 11.6%}
+
+/* A softly lit bevel around the dark USB-C slot. Sizes and centres follow
+   each photo's perspective, including the mirrored grip and the shared exam photo. */
+.sr-photo, .photo.sr-photo--exam {
+  --socket-ink:#040609aa 0 42%, #060709d1 56%, #101216dc 66%, var(--socket-edge,#15171ad9) 80%, transparent 100%;
+}
+.sr-photo--exam {
+  --socket-shade:radial-gradient(ellipse .58% 3.2% at 35.35% 61.04%, var(--socket-ink));
+}
+.photo.sr-photo--exam::after {
+  background:var(--socket-shade),linear-gradient(125deg,#77a5d014,#0838710c);
+}

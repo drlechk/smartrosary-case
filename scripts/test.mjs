@@ -1,0 +1,55 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const codes=['de','en','es','fr','it','la','pl','pt'];
+const url=f=>pathToFileURL(resolve('dist',f)).href;
+test('Eight complete guides, local downloads, both themes and print options',async t=>{
+  const browser=await chromium.launch();
+  t.after(()=>browser.close());
+  const page=await browser.newPage();
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  for (const code of codes) {
+    await page.goto(url(code+'.html'));
+    assert.equal(await page.locator('html').getAttribute('lang'),code);
+    assert.equal(await page.locator('#lang').inputValue(),code);
+    const files=await page.locator('a[download]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+    for(const file of files)assert.ok(fs.statSync(resolve('dist',file)).size>500);
+    assert.equal(new Set(files.filter(f=>f.endsWith('.stl'))).size,5);
+    const pdf='pdf/smartrosary-case-'+code+'.pdf';
+    assert.ok(files.includes(pdf));
+    const text=execFileSync('pdftotext',['dist/'+pdf,'-'],{encoding:'utf8'});
+    assert.equal(text.split('\f').filter(s=>s.trim()).length,2);
+    for(const word of ['Google','PETG','microSD','Lasche.stl','Bambu','2,15','42','33'])
+      assert.ok(text.includes(word)||(word==='2,15'&&text.includes('2.15')),code+' '+word);
+    await page.locator('#preview').click();
+    assert.equal(await page.locator('#preview img').getAttribute('src'),'design/open.png');
+    for(const width of [320,1280]){
+      await page.setViewportSize({width,height:820});
+      await page.locator('#sr-mode').click();
+      for(let i=0;i<8;i++){
+        assert.equal(await page.locator('.step:visible').count(),1);
+        assert.equal(await page.locator('#track [aria-current=step]').textContent(),String(i+1));
+        if(i===1)await page.locator('#colours button').last().click();
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code+' '+width+' '+i);
+        await page.locator('#next').click();
+      }
+      assert.ok(await page.locator('#complete').isVisible());
+      await page.locator('#next').click();
+    }
+  }
+  await page.locator('#next').click();
+  await page.locator('#colours button').last().click();
+  await page.locator('#lang').selectOption('fr');
+  await page.waitForURL(/fr\.html/);
+  assert.equal(await page.locator('#track [aria-current=step]').textContent(),'2');
+  assert.equal(await page.locator('#colours button').last().getAttribute('aria-pressed'),'true');
+  await page.goto(url('index.html')+'?lang=it');
+  await page.waitForURL(/it\.html/);
+  assert.deepEqual(errors,[]);
+});

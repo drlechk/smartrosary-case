@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+__pycache__/
+.venv/
+cad/*.step
+cad/*.stl
+cad/*.3mf

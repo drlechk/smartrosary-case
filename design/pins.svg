@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 314" font-family="Arial, sans-serif" font-weight="bold" font-size="18">
+<rect width="640" height="314" fill="#edf5fe" rx="18"/>
+<defs>
+<g id="pin"><rect x="-7" y="-17" width="7" height="34" rx="3"/></g>
+<g id="rear">
+<path fill="#183c64" d="M80 48h60V67H80ZM284 48h72V67H284ZM500 48h60V67H500Z"/>
+<path fill="#4385bc" d="M144 40h136v26H144ZM360 40h136v26H360Z"/>
+</g>
+<g id="front">
+<path fill="#4385bc" d="M136 202h56v21H136ZM448 202h56v21H448Z"/>
+<path fill="#bd6321" d="M197 194H443V217L439 221H201L197 217Z"/>
+</g>
+</defs>
+<g fill="#123359" text-anchor="middle">
+<text x="320" y="27">01   ·   42 mm</text><text x="320" y="139">Ø 2.00  /  2.10 mm</text>
+<text x="320" y="183">02   ·   33 mm</text><text x="320" y="296">Ø 2.00  /  2.15 mm</text>
+</g>
+<use href="#rear"/><use href="#rear" transform="translate(0 154) scale(1 -1)"/>
+<use href="#front"/><use href="#front" transform="translate(0 466) scale(1 -1)"/>
+<g fill="#008477">
+<rect x="80" y="68" width="480" height="18"/><use href="#pin" x="80" y="77"/><use href="#pin" transform="translate(560 77) scale(-1 1)"/>
+<rect x="136" y="224" width="368" height="18"/><use href="#pin" x="136" y="233"/><use href="#pin" transform="translate(504 233) scale(-1 1)"/>
+</g>
+<g fill="white" text-anchor="middle" font-size="14"><text x="320" y="82">40.0 mm</text><text x="320" y="238">30.7 mm</text></g>
+</svg>
