@@ -21,6 +21,7 @@ interface Labels {
   base: string;
   lid: string;
   latch: string;
+  assembly: [string, string, string];
   logo: string;
   plate: string;
   language: string;
@@ -56,6 +57,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Boden",
       "lid": "Deckel",
       "latch": "Lasche",
+      "assembly": ["Ansetzen", "Stift einschieben", "Zuklappen"],
       "logo": "Logo",
       "plate": "Druckplatte",
       "language": "Sprache",
@@ -84,11 +86,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Prüfe in der Vorschau die 21-mm-Brücke vorne. Stütze sie bei Bedarf nur lokal ab. Halte die Ösen frei. Entferne Grate und schneide die Stifte auf etwa 42 und 33 mm. Schräge die Spitzen leicht an und prüfe den freien Durchgang."
       },
       {
-        "title": "01 · Scharnier montieren",
+        "title": "Scharnier montieren",
         "body": "Lege den Deckel auf den leeren Boden. Setze seine zwei Ösen zwischen die drei Ösen des Bodens. Schiebe den 42-mm-Stift seitlich durch alle fünf Ösen. Der Deckel muss leicht schwenken."
       },
       {
-        "title": "02 · Lasche einsetzen",
+        "title": "Lasche einsetzen",
         "body": "Halte die Lasche waagerecht nach vorn, mit dem Griff außen und dem Haken nach unten. Setze die 2,15-mm-Bohrung zwischen die beiden Deckelösen. Schiebe den 33-mm-Stift durch und klappe die Lasche über die Strebe."
       },
       {
@@ -119,6 +121,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Base",
       "lid": "Lid",
       "latch": "Latch",
+      "assembly": ["Align", "Insert pin", "Fold down"],
       "logo": "Logo",
       "plate": "Build plate",
       "language": "Language",
@@ -147,11 +150,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Preview the 21 mm front bridge. Add local supports only if needed and leave the hinge holes clear. Remove burrs. Cut the pins to about 42 and 33 mm, bevel their tips slightly and check that they slide freely."
       },
       {
-        "title": "01 · Fit the hinge",
+        "title": "Fit the hinge",
         "body": "Close the lid on the empty base. Fit the two lid loops between the three base loops. Slide the 42 mm pin sideways through all five loops. The lid should swing freely."
       },
       {
-        "title": "02 · Fit the latch",
+        "title": "Fit the latch",
         "body": "Hold the latch horizontally out front, grip outwards and hook down. Align the 2.15 mm bore between the two lid loops. Insert the 33 mm pin and swing the latch down over the crossbar."
       },
       {
@@ -182,6 +185,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Spód",
       "lid": "Pokrywa",
       "latch": "Zatrzask",
+      "assembly": ["Ustaw", "Wsuń oś", "Zamknij"],
       "logo": "Logo",
       "plate": "Płyta robocza",
       "language": "Język",
@@ -210,11 +214,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "W podglądzie sprawdź przedni mostek 21 mm. W razie potrzeby podeprzyj tylko mostek. Zostaw otwory wolne. Usuń zadziory. Przytnij osie do około 42 i 33 mm, lekko sfazuj końcówki i sprawdź, czy przesuwają się swobodnie."
       },
       {
-        "title": "01 · Zamontuj zawias",
+        "title": "Zamontuj zawias",
         "body": "Połóż pokrywę na pustym spodzie. Wsuń dwa oczka pokrywy między trzy oczka spodu. Przełóż oś 42 mm z boku przez wszystkie pięć oczek. Pokrywa powinna poruszać się swobodnie."
       },
       {
-        "title": "02 · Zamocuj zatrzask",
+        "title": "Zamocuj zatrzask",
         "body": "Trzymaj zatrzask poziomo przed etui, uchwytem na zewnątrz i haczykiem w dół. Umieść otwór 2,15 mm między oczkami pokrywy. Wsuń oś 33 mm i opuść zatrzask na poprzeczkę."
       },
       {
@@ -245,6 +249,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Base",
       "lid": "Couvercle",
       "latch": "Loquet",
+      "assembly": ["Aligner", "Insérer l’axe", "Rabattre"],
       "logo": "Logo",
       "plate": "Plateau",
       "language": "Langue",
@@ -273,11 +278,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Contrôlez le pont avant de 21 mm dans l’aperçu. Au besoin, soutenez seulement le pont. Dégagez les trous. Ébavurez et coupez les axes à environ 42 et 33 mm. Chanfreinez légèrement les pointes et vérifiez le coulissement."
       },
       {
-        "title": "01 · Monter la charnière",
+        "title": "Monter la charnière",
         "body": "Posez le couvercle sur la base vide. Intercalez les deux anneaux du couvercle entre les trois de la base. Glissez l’axe de 42 mm à travers les cinq anneaux. Le couvercle doit pivoter librement."
       },
       {
-        "title": "02 · Monter le loquet",
+        "title": "Monter le loquet",
         "body": "Tenez le loquet à l’horizontale devant l’étui, poignée vers l’extérieur et crochet en bas. Alignez le trou de 2,15 mm entre les anneaux du couvercle. Insérez l’axe de 33 mm et rabattez le loquet sur la traverse."
       },
       {
@@ -308,6 +313,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Base",
       "lid": "Tapa",
       "latch": "Cierre",
+      "assembly": ["Alinear", "Insertar el pasador", "Cerrar"],
       "logo": "Logo",
       "plate": "Placa",
       "language": "Idioma",
@@ -336,11 +342,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Comprueba el puente frontal de 21 mm en la vista previa. Si hace falta, coloca soportes solo bajo el puente. Deja los orificios libres. Quita las rebabas. Corta pasadores de unos 42 y 33 mm, bisela las puntas y comprueba que deslicen bien."
       },
       {
-        "title": "01 · Monta la bisagra",
+        "title": "Monta la bisagra",
         "body": "Coloca la tapa sobre la base vacía. Intercala las dos anillas de la tapa entre las tres de la base. Introduce el pasador de 42 mm por las cinco anillas. La tapa debe girar sin resistencia."
       },
       {
-        "title": "02 · Coloca el cierre",
+        "title": "Coloca el cierre",
         "body": "Sujeta el cierre horizontalmente delante del estuche con el tirador hacia fuera y el gancho hacia abajo. Alinea el orificio de 2,15 mm entre las anillas de la tapa. Inserta el pasador de 33 mm y baja el cierre sobre la barra."
       },
       {
@@ -371,6 +377,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Base",
       "lid": "Tampa",
       "latch": "Fecho",
+      "assembly": ["Alinhar", "Inserir o pino", "Fechar"],
       "logo": "Logótipo",
       "plate": "Placa",
       "language": "Idioma",
@@ -399,11 +406,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Veja a ponte frontal de 21 mm na pré-visualização. Se necessário, use suportes só sob a ponte. Deixe os furos livres. Remova rebarbas e corte pinos com cerca de 42 e 33 mm. Chanfre ligeiramente as pontas e verifique o deslizamento."
       },
       {
-        "title": "01 · Monte a dobradiça",
+        "title": "Monte a dobradiça",
         "body": "Coloque a tampa sobre a base vazia. Intercale os dois olhais da tampa entre os três da base. Passe o pino de 42 mm pelos cinco olhais. A tampa deve rodar livremente."
       },
       {
-        "title": "02 · Monte o fecho",
+        "title": "Monte o fecho",
         "body": "Segure o fecho horizontalmente à frente do estojo, pega para fora e gancho para baixo. Alinhe o furo de 2,15 mm entre os olhais da tampa. Insira o pino de 33 mm e baixe o fecho sobre a barra."
       },
       {
@@ -434,6 +441,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Base",
       "lid": "Coperchio",
       "latch": "Chiusura",
+      "assembly": ["Allinea", "Inserisci il perno", "Chiudi"],
       "logo": "Logo",
       "plate": "Piano di stampa",
       "language": "Lingua",
@@ -462,11 +470,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "Verifica il ponte anteriore da 21 mm nell’anteprima. Se necessario sostieni solo il ponte. Lascia liberi i fori. Elimina le bave, taglia i perni a circa 42 e 33 mm, smussa le punte e verifica che scorrano liberamente."
       },
       {
-        "title": "01 · Monta la cerniera",
+        "title": "Monta la cerniera",
         "body": "Appoggia il coperchio sulla base vuota. Inserisci i due occhielli del coperchio tra i tre della base. Fai passare il perno da 42 mm attraverso tutti e cinque. Il coperchio deve ruotare liberamente."
       },
       {
-        "title": "02 · Monta la chiusura",
+        "title": "Monta la chiusura",
         "body": "Tieni la chiusura orizzontale davanti alla custodia, con la presa verso l’esterno e il gancio in basso. Allinea il foro da 2,15 mm tra gli occhielli del coperchio. Inserisci il perno da 33 mm e abbassa la chiusura sulla traversa."
       },
       {
@@ -497,6 +505,7 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       "base": "Fundus",
       "lid": "Operculum",
       "latch": "Fibula",
+      "assembly": ["Colloca", "Axem insere", "Deprime"],
       "logo": "Signum",
       "plate": "Tabula",
       "language": "Lingua",
@@ -525,11 +534,11 @@ export const content: { [K in Language]: Guide & {code: K} } = {
         "body": "In imagine praevia pontem anticum 21 mm inspice. Si opus est, solum pontem fulci. Foramina libera relinque. Asperitates remove. Fila ad longitudines circiter 42 et 33 mm seca. Extrema leviter obliqua fac et proba num facile labantur."
       },
       {
-        "title": "01 · Cardinem compone",
+        "title": "Cardinem compone",
         "body": "Operculum fundo vacuo impone. Duos anulos operculi inter tres fundi anulos insere. Axem 42 mm a latere per quinque anulos immitte. Operculum libere moveatur."
       },
       {
-        "title": "02 · Fibulam insere",
+        "title": "Fibulam insere",
         "body": "Fibulam ante capsam horizontaliter tene, ansa foras, unco deorsum verso. Foramen 2,15 mm inter anulos operculi colloca. Axem 33 mm insere et fibulam super vectem deprime."
       },
       {

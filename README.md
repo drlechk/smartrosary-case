@@ -30,4 +30,4 @@ Use Python 3.12. All required CAD inputs are in cad/. From that directory run
     .venv/bin/python pruefen.py
     .venv/bin/python render.py
 
-The last step renders the assembled model with VTK and requires graphics support. Inspect the results, then copy the five generated STL files and Reiseetui.3mf into models/. The optional Bambu Studio lid profile is maintained separately. Never replace the profile with a whole-plate export. Repeat the slicer check and physical fit test whenever dimensions change.
+The last step renders the meshes in models/ with VTK and requires graphics support. Run it after updating models/. Keep the alpha channel in the PNGs. The web and PDF layouts provide separate rounded backgrounds. Step six uses align, insert and fold in that order. Inspect the results, then copy the five generated STL files and Reiseetui.3mf into models/. The optional Bambu Studio lid profile is maintained separately. Never replace the profile with a whole-plate export. Repeat the slicer check and physical fit test whenever dimensions change.

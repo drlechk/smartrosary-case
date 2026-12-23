@@ -11,11 +11,13 @@ const url=(f:string)=>pathToFileURL(resolve('dist',f)).href;
 test('Eight complete guides, local downloads, both themes and print options',async t=>{
   const browser=await chromium.launch();
   t.after(()=>browser.close());
-  const page=await browser.newPage();
+  const page=await browser.newPage({colorScheme:'light'});
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   for (const code of codes) {
     await page.goto(url(code+'.html'));
+    await page.evaluate(()=>localStorage.removeItem('dashboard-theme'));
+    await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),code);
     assert.equal(await page.locator('#lang').inputValue(),code);
     const files=await page.locator('a[download]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')!));
@@ -35,11 +37,24 @@ test('Eight complete guides, local downloads, both themes and print options',asy
       for(let i=0;i<8;i++){
         assert.equal(await page.locator('.step:visible').count(),1);
         assert.equal(await page.locator('#track [aria-current=step]').textContent(),String(i+1));
+        if (i===5) {
+          for (const [j,view] of ['align','insert','fold'].entries()) {
+            await page.locator('#assembly button').nth(j).click();
+            const image=page.locator('#picture img:visible');
+            assert.equal(await image.getAttribute('src'),'design/'+view+'.png');
+            await image.evaluate(el=>(el as HTMLImageElement).decode());
+            assert.equal(await image.evaluate(el=>getComputedStyle(el).backgroundColor),
+              width===320?'rgb(45, 65, 87)':'rgb(237, 240, 243)');
+          }
+        }
         if(i===1)await page.locator('#colours button').last().click();
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code+' '+width+' '+i);
         await page.locator('#next').click();
       }
       assert.ok(await page.locator('#complete').isVisible());
+      assert.equal(await page.locator('#complete *').count(),0);
+      assert.ok(await page.evaluate(()=>document.querySelector('#back')!.getBoundingClientRect().top -
+        document.querySelector('#complete')!.getBoundingClientRect().bottom >= 24));
       await page.locator('#next').click();
     }
   }

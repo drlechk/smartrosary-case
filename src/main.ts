@@ -15,6 +15,15 @@ const variants = [...get('colours').parentElement!.querySelectorAll('p')];
 const theme = get('sr-mode');
 const preview = get('preview');
 const track = get('track');
+const assembly = get('assembly');
+const views = [...assembly.querySelectorAll('button')];
+function showLatch(index: number) {
+  const view = views[index]!;
+  images[5]!.src = 'design/' + view.dataset.view + '.png';
+  images[5]!.alt = view.textContent!;
+  views.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===index)));
+}
+views.forEach((view,index)=>view.onclick=()=>showLatch(index));
 const back = get<HTMLButtonElement>('back');
 const next = get('next');
 
@@ -56,7 +65,13 @@ function render() {
     button.setAttribute('aria-pressed', String(index === colour));
     variants[index]!.hidden = index !== colour;
   });
-  get('counter').textContent = (done ? '✓' : position + 1) + ' / ' + steps.length;
+  assembly.hidden = position !== 5;
+  if (position === 5) showLatch(0);
+  get('counter').textContent = done ? '' : (position + 1) + ' / ' + steps.length;
+  if (done || position === 7) {
+    images[7]!.src = done ? 'design/case.png' : 'design/open.png';
+    images[7]!.alt = done ? '' : steps[7]!.querySelector('h3')!.textContent!;
+  }
   get('complete').hidden = !done;
   back.disabled = position === 0;
   next.textContent = done ? next.dataset.reset! :

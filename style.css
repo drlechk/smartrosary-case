@@ -34,7 +34,13 @@ p{color:var(--sr-muted);margin:.8em 0;max-width:70ch}
 #track button.past,#track button[aria-current=step]{border-color:var(--sr-blue);color:var(--sr-blue)}
 #track button[aria-current=step]{background:var(--sr-soft)}
 #picture img{width:100%;height:clamp(220px,24vw,310px);object-fit:contain;display:block;border-radius:14px}
-#complete img{width:52px}
+#picture img,#preview{background-color:#edf0f3;border-radius:18px;padding:12px}
+#preview{background-color:rgba(235,239,244,.85)}
+html[data-sr-theme=dark] :is(#picture img,#preview){background-color:#2d4157}
+#assembly{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#assembly button{font-size:14px;padding:8px 11px}
+html[data-site] body #assembly button[aria-pressed=true]{background:var(--sr-blue);color:var(--sr-on)}
+#instructions #complete{font-size:clamp(30px,3vw,42px);margin:0 0 32px}
 #instructions h3 span,.sheet h3 span{color:var(--sr-blue);margin-right:.65em;font-size:.8em}
 #colours{gap:6px;margin-top:12px}
 #colours button{font-size:14px;padding:8px 12px}
@@ -61,7 +67,10 @@ footer{padding:22px 0;border-top:1px solid var(--sr-line)}
  .printhead img{width:9mm}
  .sheet h1{font-size:27pt;margin:5mm 0}
  .figures{height:49mm;display:flex;justify-content:space-evenly;gap:4mm;margin-bottom:4mm}
- .figures img{max-width:56%;max-height:100%;object-fit:contain}
+ .figures img{min-width:0;max-width:52%;height:100%;object-fit:contain;border-radius:4mm;padding:2mm;background:#f0f2f5}
+ .figures figure{flex:1;min-width:0;text-align:center;margin:0}
+ .figures figure img{width:100%;max-width:none;height:40mm;display:block}
+ .figures figcaption{font-size:9pt;color:#1c456f;margin-top:1mm;font-weight:700}
  .sheet article{margin-top:5mm}
  .sheet h3{font-size:13pt;font-weight:800}
  .sheet p{max-width:none;font-size:11pt;line-height:1.47;margin:1.4mm 0;color:#253f5a}
