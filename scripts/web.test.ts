@@ -34,6 +34,13 @@ test('Eight complete guides, local downloads, both themes and print options',asy
     for(const width of [320,1280]){
       await page.setViewportSize({width,height:820});
       await page.locator('#sr-mode').click();
+      for (const pose of ['case','open']) {
+        await page.locator('#preview').click();
+        assert.equal(await page.locator('#preview img').getAttribute('src'),'design/'+pose+'.png');
+        for (const selector of ['#preview','#preview img']) {
+          assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+        }
+      }
       for(let i=0;i<8;i++){
         assert.equal(await page.locator('.step:visible').count(),1);
         assert.equal(await page.locator('#track [aria-current=step]').textContent(),String(i+1));

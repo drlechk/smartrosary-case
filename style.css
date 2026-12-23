@@ -34,9 +34,8 @@ p{color:var(--sr-muted);margin:.8em 0;max-width:70ch}
 #track button.past,#track button[aria-current=step]{border-color:var(--sr-blue);color:var(--sr-blue)}
 #track button[aria-current=step]{background:var(--sr-soft)}
 #picture img{width:100%;height:clamp(220px,24vw,310px);object-fit:contain;display:block;border-radius:14px}
-#picture img,#preview{background-color:#edf0f3;border-radius:18px;padding:12px}
-#preview{background-color:rgba(235,239,244,.85)}
-html[data-sr-theme=dark] :is(#picture img,#preview){background-color:#2d4157}
+#picture img{background-color:#edf0f3;border-radius:18px;padding:12px}
+html[data-sr-theme=dark] #picture img{background-color:#2d4157}
 #assembly{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 #assembly button{font-size:14px;padding:8px 11px}
 html[data-site] body #assembly button[aria-pressed=true]{background:var(--sr-blue);color:var(--sr-on)}
