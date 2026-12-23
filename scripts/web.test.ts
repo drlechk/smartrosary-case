@@ -45,6 +45,12 @@ test('Eight complete guides, local downloads, both themes and print options',asy
       for(let i=0;i<8;i++){
         assert.equal(await page.locator('.step:visible').count(),1);
         assert.equal(await page.locator('#track [aria-current=step]').textContent(),String(i+1));
+        if (i===6) {
+          const methods = page.locator('.step:visible p:visible');
+          assert.equal(await methods.count(),2,code+' pin retention options');
+          const glue = await methods.last().innerText();
+          assert.ok(text.split('\f')[1]!.replace(/\s/g,'').includes(glue.replace(/\s/g,'')),code+' printed glue option');
+        }
         if (i===5) {
           for (const [j,view] of ['align','insert','fold'].entries()) {
             await page.locator('#assembly button').nth(j).click();

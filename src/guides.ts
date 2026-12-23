@@ -35,7 +35,7 @@ export interface Guide {
   t: Labels;
   intro: string;
   service: string;
-  steps: [Step, Step & {alternative: string}, Step, Step, Step, Step, Step, Step];
+  steps: [Step, Step & {alternative: string}, Step, Step, Step, Step, Step & {alternative: string}, Step];
 }
 
 export const content: { [K in Language]: Guide & {code: K} } = {
@@ -95,7 +95,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Stifte sichern",
-        "body": "Zentriere die Stifte mit etwa 1 mm Überstand je Ende. Forme nur die Spitzen mit einem temperaturgeregelten Werkzeug zu flachen Köpfen von etwa 2,7 mm Durchmesser. Keine offene Flamme verwenden. Lass etwas Spiel und die Köpfe abkühlen."
+        "body": "Zentriere die Stifte mit etwa 1 mm Überstand je Ende. Forme nur die Spitzen mit einem temperaturgeregelten Werkzeug zu flachen Köpfen von etwa 2,7 mm Durchmesser. Keine offene Flamme verwenden. Lass etwas Spiel und die Köpfe abkühlen.",
+        "alternative": "Alternativ schiebst du den Stift ein Stück heraus, benetzt das freie Ende mit sehr wenig Sekundenkleber und schiebst ihn wieder hinein. Verklebe den Stift nur mit den festen äußeren Ösen – hinten am Boden, vorn am Deckel. Lasche und Deckel müssen frei beweglich bleiben."
       },
       {
         "title": "Sitz kontrollieren",
@@ -159,7 +160,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Secure the pins",
-        "body": "Centre each pin with about 1 mm protruding at each end. Use a temperature-controlled tool to flatten only the tips into heads about 2.7 mm across. Avoid open flames. Leave a little play and let the heads cool."
+        "body": "Centre each pin with about 1 mm protruding at each end. Use a temperature-controlled tool to flatten only the tips into heads about 2.7 mm across. Avoid open flames. Leave a little play and let the heads cool.",
+        "alternative": "Alternatively, slide the pin out a little, dab a tiny amount of superglue on the exposed end and slide it back in. Glue the pin only to the fixed outer loops on the base at the back or on the lid at the front. The latch and lid must swing freely."
       },
       {
         "title": "Check the fit",
@@ -223,7 +225,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Zabezpiecz osie",
-        "body": "Wyśrodkuj osie, zostawiając po około 1 mm z obu stron. Narzędziem z regulacją temperatury spłaszcz same końcówki do średnicy około 2,7 mm. Nie używaj otwartego ognia. Zostaw niewielki luz i poczekaj na ostygnięcie."
+        "body": "Wyśrodkuj osie, zostawiając po około 1 mm z obu stron. Narzędziem z regulacją temperatury spłaszcz same końcówki do średnicy około 2,7 mm. Nie używaj otwartego ognia. Zostaw niewielki luz i poczekaj na ostygnięcie.",
+        "alternative": "Możesz też lekko wysunąć oś, nanieść odrobinę kleju błyskawicznego na wystający koniec i wsunąć oś z powrotem. Przyklej ją tylko do skrajnych nieruchomych oczek – z tyłu do oczek spodu, z przodu do oczek pokrywy. Zatrzask i pokrywa muszą poruszać się swobodnie."
       },
       {
         "title": "Sprawdź dopasowanie",
@@ -287,7 +290,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Bloquer les axes",
-        "body": "Centrez les axes en laissant dépasser environ 1 mm de chaque côté. Avec un outil à température réglable, aplatissez uniquement les pointes pour former des têtes de 2,7 mm de diamètre. Évitez les flammes nues. Laissez un peu de jeu et laissez refroidir."
+        "body": "Centrez les axes en laissant dépasser environ 1 mm de chaque côté. Avec un outil à température réglable, aplatissez uniquement les pointes pour former des têtes de 2,7 mm de diamètre. Évitez les flammes nues. Laissez un peu de jeu et laissez refroidir.",
+        "alternative": "Vous pouvez aussi faire ressortir légèrement l’axe, déposer une pointe de colle instantanée sur le bout qui dépasse et le remettre en place. Collez l’axe uniquement aux anneaux fixes des extrémités, sur la base à l’arrière et sur le couvercle à l’avant. Le loquet et le couvercle doivent pivoter librement."
       },
       {
         "title": "Vérifier la fermeture",
@@ -351,7 +355,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Fija los pasadores",
-        "body": "Céntralos dejando sobresalir 1 mm por lado. Con una herramienta de temperatura regulable, aplana solo las puntas hasta formar cabezas de unos 2,7 mm de diámetro. Evita las llamas abiertas. Deja algo de holgura y espera a que se enfríen."
+        "body": "Céntralos dejando sobresalir 1 mm por lado. Con una herramienta de temperatura regulable, aplana solo las puntas hasta formar cabezas de unos 2,7 mm de diámetro. Evita las llamas abiertas. Deja algo de holgura y espera a que se enfríen.",
+        "alternative": "También puedes sacar un poco el pasador, aplicar una pizca de pegamento instantáneo en el extremo que sobresale y volver a introducirlo. Pégalo solo a las anillas fijas de los extremos, las de la base detrás y las de la tapa delante. El cierre y la tapa deben girar libremente."
       },
       {
         "title": "Comprueba el ajuste",
@@ -415,7 +420,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Fixe os pinos",
-        "body": "Centre os pinos com cerca de 1 mm saliente de cada lado. Com uma ferramenta de temperatura regulada, achate apenas as pontas até formar cabeças com cerca de 2,7 mm de diâmetro. Evite chamas abertas. Deixe um pouco de folga e aguarde que arrefeçam."
+        "body": "Centre os pinos com cerca de 1 mm saliente de cada lado. Com uma ferramenta de temperatura regulada, achate apenas as pontas até formar cabeças com cerca de 2,7 mm de diâmetro. Evite chamas abertas. Deixe um pouco de folga e aguarde que arrefeçam.",
+        "alternative": "Em alternativa, faça sair um pouco o pino, aplique uma pequena quantidade de cola instantânea na ponta exposta e volte a inseri-lo. Cole o pino apenas aos olhais fixos das extremidades, os da base atrás e os da tampa à frente. O fecho e a tampa devem rodar livremente."
       },
       {
         "title": "Teste o encaixe",
@@ -479,7 +485,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Fissa i perni",
-        "body": "Centra i perni lasciando circa 1 mm sporgente per lato. Con uno strumento a temperatura regolata appiattisci solo le punte formando teste di circa 2,7 mm di diametro. Evita fiamme libere. Lascia un po’ di gioco e attendi che si raffreddino."
+        "body": "Centra i perni lasciando circa 1 mm sporgente per lato. Con uno strumento a temperatura regolata appiattisci solo le punte formando teste di circa 2,7 mm di diametro. Evita fiamme libere. Lascia un po’ di gioco e attendi che si raffreddino.",
+        "alternative": "In alternativa, sfila leggermente il perno, applica un velo di colla istantanea sulla punta esposta e reinseriscilo. Incollalo solo agli occhielli fissi esterni, quelli della base sul retro e quelli del coperchio sul davanti. La chiusura e il coperchio devono ruotare liberamente."
       },
       {
         "title": "Verifica la tenuta",
@@ -543,7 +550,8 @@ export const content: { [K in Language]: Guide & {code: K} } = {
       },
       {
         "title": "Axes firma",
-        "body": "Axes ita dispone ut utrimque circiter 1 mm emineat. Instrumento cuius calor temperari potest sola extrema comprime ut capita plana diametri circiter 2,7 mm fiant. Flamma aperta ne utaris. Paulum spatii relinque et exspecta dum capita frigescant."
+        "body": "Axes ita dispone ut utrimque circiter 1 mm emineat. Instrumento cuius calor temperari potest sola extrema comprime ut capita plana diametri circiter 2,7 mm fiant. Flamma aperta ne utaris. Paulum spatii relinque et exspecta dum capita frigescant.",
+        "alternative": "Vel axem paulum extrahe, extremum quod eminet perpaulo glutine statim adhaerente illine et axem rursus insere. Axem solis anulis extremis fixis agglutina, a tergo anulis fundi, a fronte anulis operculi. Fibula et operculum libere moveantur."
       },
       {
         "title": "Capsam proba",
