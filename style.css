@@ -24,7 +24,8 @@ p{color:var(--sr-muted);margin:.8em 0;max-width:70ch}
 .start,button[aria-pressed=true]:not(#preview):not(#sr-mode){background:var(--sr-blue);color:var(--sr-on)}
 .buttons{margin-top:24px}
 #preview{position:relative;background:none;border:0;padding:0}
-#preview img{display:block;width:100%;filter:drop-shadow(0 14px 10px #0e2e542a)}
+#preview canvas{position:absolute;inset:0;pointer-events:none}
+#preview img,#preview canvas{display:block;width:100%;filter:drop-shadow(0 14px 10px #0e2e542a)}
 #preview span{position:absolute;bottom:0;right:0;background:var(--sr-card);border-radius:24px;padding:8px 18px;color:var(--sr-blue)}
 .row,footer{justify-content:space-between}
 .panel{padding:clamp(16px,3vw,36px)}

@@ -1,3 +1,4 @@
+import { caseMotion } from './case-motion.js';
 import type { Language } from './guides.js';
 
 function get<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -93,10 +94,11 @@ function start() {
     url.hash = location.hash;
     location.assign(url);
   };
+  const moveCase = caseMotion(preview.querySelector('img')!, 'design/case.png', 'design/open.png');
   preview.onclick = () => {
     const open = preview.getAttribute('aria-pressed') !== 'true';
     preview.setAttribute('aria-pressed', String(open));
-    preview.querySelector('img')!.src = open ? 'design/open.png' : 'design/case.png';
+    void moveCase(open);
     preview.querySelector('span')!.textContent = open ? preview.dataset.close! : preview.dataset.open!;
   };
   colours.forEach((button, i) => button.onclick = () => { colour = i; render(); });

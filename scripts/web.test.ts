@@ -11,7 +11,7 @@ const url=(f:string)=>pathToFileURL(resolve('dist',f)).href;
 test('Eight complete guides, local downloads, both themes and print options',async t=>{
   const browser=await chromium.launch();
   t.after(()=>browser.close());
-  const page=await browser.newPage({colorScheme:'light'});
+  const page=await browser.newPage({colorScheme:'light',reducedMotion:'reduce'});
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   for (const code of codes) {
@@ -31,6 +31,7 @@ test('Eight complete guides, local downloads, both themes and print options',asy
       assert.ok(text.includes(word)||(word==='2,15'&&text.includes('2.15')),code+' '+word);
     await page.locator('#preview').click();
     assert.equal(await page.locator('#preview img').getAttribute('src'),'design/open.png');
+    assert.equal(await page.locator('#preview canvas').count(),0);
     for(const width of [320,1280]){
       await page.setViewportSize({width,height:820});
       await page.locator('#sr-mode').click();
@@ -74,4 +75,41 @@ test('Eight complete guides, local downloads, both themes and print options',asy
   await page.goto(url('index.html')+'?lang=it');
   await page.waitForURL(/it\.html/);
   assert.deepEqual(errors,[]);
+});
+
+test('Case motion follows the hinge, reverses in place and preserves static previews', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  page.setDefaultTimeout(5000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(url('de.html'));
+  const button = page.locator('#preview');
+  const img = button.locator('img');
+  const layer = button.locator('canvas');
+  await button.click();
+  await layer.waitFor();
+  assert.equal(await layer.getAttribute('aria-hidden'), 'true');
+  await page.waitForTimeout(260);
+  await button.click();
+  await layer.waitFor({state:'detached'});
+  assert.equal(await img.getAttribute('src'), 'design/case.png');
+  assert.equal(await img.evaluate(el => getComputedStyle(el).opacity), '1');
+  await button.press('Enter');
+  await layer.waitFor();
+  await layer.waitFor({state:'detached'});
+  assert.equal(await img.getAttribute('src'), 'design/open.png');
+  // A file:// preview may reuse a decoded sheet without a network request.
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function () {
+      return this.src.endsWith('/case-motion.webp') ? Promise.reject(new Error('missing sheet')) : decode.call(this);
+    };
+  });
+  await page.reload();
+  await button.click();
+  await page.waitForFunction(() => document.querySelector('#preview img')?.getAttribute('src') === 'design/open.png');
+  assert.equal(await layer.count(), 0);
+  assert.deepEqual(errors, []);
 });

@@ -1,5 +1,7 @@
 """Render transparent assembly views directly from the published meshes (mm)."""
+import argparse
 from pathlib import Path
+
 import vtk
 from etui import FRONT, REAR, TOP, WIDTH, FILAMENT
 from vtk.util.numpy_support import numpy_to_vtk
@@ -22,8 +24,17 @@ views = {
     'fold': ((83,-102,39),(0,-33,12),17),
     'secure': ((85,-90,42),(11,-31,15),10),
 }
-for view, camera in views.items():
+
+
+def ease(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def render(view, camera, progress=None, framing=None, *, measure=False):
     opened = view == 'open'
+    moving = progress is not None
+    lid = ease((progress - .20) / .80) if moving else float(opened)
     assembly = view in ('case','open','align','insert','fold','secure')
     scene=vtk.vtkRenderer()
     window=vtk.vtkRenderWindow()
@@ -69,6 +80,8 @@ for view, camera in views.items():
             mesh.apply_translation([-10.84,-31.25,-WIDTH/2])
             rotate(mesh,90,(0,1,0))
             angle = {'open':-95,'align':-90,'insert':-90,'fold':-45,'parts':-90}.get(view,0)
+            if moving:
+                angle = -95 * ease(progress / .28)
             rotate(mesh,angle,point=FRONT)
             if view == 'align':
                 mesh.apply_translation([0,-11,0])
@@ -83,8 +96,8 @@ for view, camera in views.items():
                 mesh.apply_translation([0,0,21])
         elif view == 'inlay':
             continue
-        if opened and name!='Boden':
-            rotate(mesh,-105,point=REAR)
+        if lid and name!='Boden':
+            rotate(mesh,-105*lid,point=REAR)
         draw(mesh,(.12,.29,.49) if name in ['Boden','Deckel-Grundkoerper'] else (.96,.965,.97))
     for axis,length in [(FRONT,33),(REAR,42)]:
         if axis == FRONT and view in ('hinge','align'):
@@ -100,8 +113,8 @@ for view, camera in views.items():
             pin.apply_translation([17,0,0])
         if view == 'hinge':
             pin.apply_translation([-22,0,0])
-        if opened and axis==FRONT:
-            rotate(pin,-105,point=REAR)
+        if lid and axis==FRONT:
+            rotate(pin,-105*lid,point=REAR)
         draw(pin,(.94,.76,.44) if camera is None else (1,.55,.08))
     lights=vtk.vtkLightKit()
     lights.SetKeyLightIntensity(.9)
@@ -113,6 +126,18 @@ for view, camera in views.items():
     cam.ParallelProjectionOn()
     scene.ResetCamera()
     cam.Zoom(1.11 if opened else 1.38)
+    if measure:
+        pose = np.array([*cam.GetFocalPoint(), cam.GetParallelScale()])
+        window.Finalize()
+        return pose
+    if moving:
+        # Pull back as the latch releases, then follow the lifting lid.
+        start, end = framing
+        focus = start[:3] + (end[:3]-start[:3]) * ease((progress-.17)/.82)
+        cam.SetPosition(*(np.add((76,-110,90),focus)))
+        cam.SetFocalPoint(*focus)
+        cam.SetParallelScale(start[3] + (end[3]-start[3]) * ease(progress/.85))
+        scene.ResetCameraClippingRange()
     if camera:
         direction, focus, scale = camera
         cam.SetPosition(*(np.add(direction,focus)))
@@ -125,8 +150,40 @@ for view, camera in views.items():
     grab.SetInputBufferTypeToRGBA()
     grab.ReadFrontBufferOff()
     grab.Update()
+    if moving:
+        from vtk.util.numpy_support import vtk_to_numpy
+        pixels = vtk_to_numpy(grab.GetOutput().GetPointData().GetScalars())
+        rgba = pixels.reshape(1080,1440,4)[::-1].copy()
+        window.Finalize()
+        return rgba
     writer=vtk.vtkPNGWriter()
     writer.SetFileName(str(out/(view+'.png')))
     writer.SetInputConnection(grab.GetOutputPort())
     writer.Write()
     window.Finalize()
+
+
+def motion():
+    from PIL import Image
+    # Match the field of view of the existing high resolution endpoint images.
+    framing = [render(view, None, measure=True) for view in ('case','open')]
+    width, height = 672, 504
+    sheet = Image.new("RGBA", (6*width,6*height))
+    for i in range(36):
+        rgba = render('case', None, i/35, framing)
+        frame = Image.fromarray(rgba).resize((width,height), Image.Resampling.LANCZOS)
+        bounds = frame.getbbox()
+        if not bounds or min(bounds[:2]) <= 0 or bounds[2] >= width or bounds[3] >= height:
+            raise ValueError(f'Empty or clipped case at frame {i}: {bounds}')
+        sheet.paste(frame, (i%6*width,i//6*height))
+    sheet.save(out/'case-motion.webp', quality=92, method=6)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--motion', action='store_true', help='Render only the opening sequence')
+    if parser.parse_args().motion:
+        motion()
+    else:
+        for name, camera in views.items():
+            render(name, camera)
