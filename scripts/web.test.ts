@@ -7,18 +7,18 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const codes=['de','en','es','fr','it','la','pl','pt'];
-const url=f=>pathToFileURL(resolve('dist',f)).href;
+const url=(f:string)=>pathToFileURL(resolve('dist',f)).href;
 test('Eight complete guides, local downloads, both themes and print options',async t=>{
   const browser=await chromium.launch();
   t.after(()=>browser.close());
   const page=await browser.newPage();
-  const errors=[];
+  const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   for (const code of codes) {
     await page.goto(url(code+'.html'));
     assert.equal(await page.locator('html').getAttribute('lang'),code);
     assert.equal(await page.locator('#lang').inputValue(),code);
-    const files=await page.locator('a[download]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+    const files=await page.locator('a[download]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')!));
     for(const file of files)assert.ok(fs.statSync(resolve('dist',file)).size>500);
     assert.equal(new Set(files.filter(f=>f.endsWith('.stl'))).size,5);
     const pdf='pdf/smartrosary-case-'+code+'.pdf';

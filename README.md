@@ -16,7 +16,7 @@ Use Node 22+, npm and Poppler (pdftotext). From the repository root run
     npm test
     python3 -m http.server 8000 --directory dist
 
-Open http://localhost:8000/. The build generates HTML and two-page A4 PDFs for de, en, es, fr, it, la, pl and pt. Each paragraph group in guide.txt contains labels, introduction, printing service advice and eight numbered steps. The second step has alternatives for one and two colours. Edit it once for both formats. The visual assets include the Smart Rosary base styles, favicon, landscape and Manrope font (see design/Manrope-LICENSE.txt).
+Open http://localhost:8000/. The build generates HTML and two-page A4 PDFs for de, en, es, fr, it, la, pl and pt. The TypeScript generator in scripts/build.ts bundles src/main.ts with esbuild. Each typed language entry in src/guides.ts contains labels, introduction, printing service advice and eight numbered steps. The second step has alternatives for one and two colours. Edit it once for both formats. The visual assets include the Smart Rosary base styles, favicon, landscape and Manrope font (see design/Manrope-LICENSE.txt).
 
 GitHub Actions builds and tests pull requests. A push to main or a manual run on main also deploys the tested dist directory. In repository Settings → Pages select GitHub Actions. Generated files and browser binaries stay out of source control.
 

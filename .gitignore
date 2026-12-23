@@ -6,3 +6,4 @@ __pycache__/
 cad/*.step
 cad/*.stl
 cad/*.3mf
+.build/
